@@ -11,14 +11,14 @@ export const router = createRouter({
         { path: "/", component: Home },
         { path: "/cerca", component: CercaAule },
         { path: "/piano/:id", component: Piano, props: true },
-        { path: "/gestione", component: GestioneUtenti, meta: { requiresAuth: true, role: 'amministrazione' } },
+        { path: "/gestione-utenti", component: GestioneUtenti, meta: { requiresAuth: true, role: 'amministrazione' } },
         { path: "/:pathMatch(.*)*", component: NonTrovata }
     ]
 });
 
 router.beforeEach(to => {
     if (to.meta.requiresAuth && !auth.utente) {
-        return "/login";
+        return "/";
     }
     if (to.meta.role && auth.utente?.ruolo !== to.meta.role) {
         return "/";

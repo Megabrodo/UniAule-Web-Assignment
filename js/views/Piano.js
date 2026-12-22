@@ -49,7 +49,7 @@ export const Piano = {
     },
     methods: {
         async caricaDati() {
-            const oggi = new Date().toISOString().slice(0, 10);
+            const oggi = new Date().toLocaleDateString('en-CA');
             this.caricamento = true;
             this.errore = null;
             try {
@@ -77,8 +77,14 @@ export const Piano = {
         statoAula(aula) {
             if (!aula) return 'non disponibile';
             if (aula.stato === 'manutenzione') return 'manutenzione';
-            const occupata = this.prenotazioniOggi.some(p => Number(p.idaula) === Number(aula.idaula));
-            return occupata ? 'occupata' : 'disponibile';
+
+            const oraAttuale = new Date().toTimeString().slice(0, 0);
+            const occupataOra = this.prenotazioniOggi.some(p => 
+                Number(p.idaula) === Number(aula.idaula) &&
+                oraAttuale >= p.ora_inizio &&
+                oraAttuale < p.ora_fine
+            );
+            return occupataOra ? 'occupata' : 'disponibile';
         }
     },
     template: `

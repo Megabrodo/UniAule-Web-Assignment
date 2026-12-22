@@ -24,7 +24,7 @@ export const Home = {
         };
     },
     async mounted() {
-        const oggi = new Date().toISOString().slice(0, 10);
+        const oggi = new Date().toLocaleDateString('en-CA');
         try {
             const [piani, aule, prenotazioni] = await Promise.all([
                 richiestaAPI("piani"),
@@ -71,10 +71,16 @@ export const Home = {
     },
     methods: {
         statoAula(aula) {
-            if (!aula) return "non disponibile";
-            if (aula.stato === "manutenzione") return "manutenzione";
-            const occupata = this.prenotazioniOggi.some(p => Number(p.idaula) === Number(aula.idaula));
-            return occupata ? "occupata" : "disponibile";
+            if (!aula) return 'non disponibile';
+            if (aula.stato === 'manutenzione') return 'manutenzione';
+
+            const oraAttuale = new Date().toTimeString().slice(0, 0);
+            const occupataOra = this.prenotazioniOggi.some(p => 
+                Number(p.idaula) === Number(aula.idaula) &&
+                oraAttuale >= p.ora_inizio &&
+                oraAttuale < p.ora_fine
+            );
+            return occupataOra ? 'occupata' : 'disponibile';
         }
     },
     template: `

@@ -25,13 +25,7 @@ class AuthController {
             'password' => $hash,
             'ruolo' => 'studente'
         ]);
-
-        $_SESSION['utente'] = [
-            'idutente' => $id,
-            'email' => $email,
-            'ruolo' => 'studente'
-        ];
-        ResponseHelper::json($_SESSION['utente'], 201);
+        ResponseHelper::json(['messaggio' => 'Account creato con ruolo studente. Ora inserisci la password per accedere.']);
     }
 
     public function login() {
@@ -44,7 +38,7 @@ class AuthController {
         }
         
         $user = $this->repository->getByEmail($email);
-        if (!$user || !password_verify($password, $user['password'])) {
+        if (!$user || !password_verify($password, $user['password'] ?? '')) {
             ResponseHelper::error("Credenziali non valide", 401);
             return;
         }

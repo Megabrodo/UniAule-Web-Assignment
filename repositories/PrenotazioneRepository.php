@@ -66,7 +66,7 @@ class PrenotazioneRepository {
             $stmtInsert = $this->db->prepare('INSERT INTO prenotazione (idaula, idutente, idfascia, data_prenotazione) VALUES (?, ?, ?, ?)');
             foreach ($data['fasce'] as $idfascia) {
                 if (!isset($fasceSelected[$idfascia])) {
-                    $stmtInsert->bind_param('iiis', $data['idaula'], $data['idutente'], $data['idfascia'], $data['data_prenotazione']);
+                    $stmtInsert->bind_param('iiis', $data['idaula'], $data['idutente'], $idfascia, $data['data_prenotazione']);
                     $stmtInsert->execute();
                 }
             }

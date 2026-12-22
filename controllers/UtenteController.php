@@ -28,7 +28,7 @@ class UtenteController {
             return;
         }
 
-        $data = json_decode(file_get_contents('php:://input'), true);
+        $data = json_decode(file_get_contents('php://input'), true);
         $nuovoRuolo = $data['ruolo'] ?? '';
         $ruoli = ['studente', 'professore', 'amministrazione'];
         if (!in_array($nuovoRuolo, $ruoli, true)) {

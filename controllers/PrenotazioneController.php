@@ -63,7 +63,7 @@ class PrenotazioneController {
 
         $fasceVuote = array_values(array_unique(array_map('intval', $fasce)));
         foreach ($fasceVuote as $idfasceVuote) {
-            if ($idfasceVuote) {
+            if ($idfasceVuote < 1) {
                 ResponseHelper::error("Id fascia oraria non valido", 400);
                 return;
             }

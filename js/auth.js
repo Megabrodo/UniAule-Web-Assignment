@@ -33,7 +33,9 @@ export async function login(credenziali) {
 
 // Registrazione di un nuovo account (default ruolo studente)
 export async function registra(datiAccount) {
-    return richiestaAPI('registrazione', jsonOptions('POST', datiAccount));
+    const dati = await richiestaAPI('registrazione', jsonOptions('POST', datiAccount));
+    auth.utente = estraiUtente(dati);
+    return auth.utente;
 }
 
 // Logout lato server e pulizia stato locale

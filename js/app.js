@@ -47,9 +47,7 @@ const app = Vue.createApp({
             this.apriMenu = false;
             try {
                 await logout();
-                if (this.$route.meta?.requiresAuth || this.$route.meta?.role) {
-                    this.$router.push('/');
-                }
+                this.$router.push('/');
             } catch (e) {
                 console.error(e);
                 this.errore = 'Errore durante il logout';

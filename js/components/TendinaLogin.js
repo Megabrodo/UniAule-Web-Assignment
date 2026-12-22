@@ -8,7 +8,6 @@ export const TendinaLogin = {
     data() {
         return {
             modalita: 'login', // 'login' | 'register'
-            nome: '',
             email: '',
             password: '',
             errore: '',
@@ -43,12 +42,10 @@ export const TendinaLogin = {
                     this.$emit('chiudi');
                 } else {
                     const res = await registra({
-                        nome: this.nome,
                         email: this.email,
                         password: this.password
                     });
                     this.password = '';
-                    this.nome = '';
                     this.messaggio = res?.messaggio || 'Account creato con ruolo studente.';
                     this.modalita = 'login';
                 }
@@ -85,11 +82,6 @@ export const TendinaLogin = {
             </div>
 
             <form @submit.prevent="invia">
-                <label v-if="modalita === 'register'">
-                    Nome e cognome
-                    <input type="text" v-model.trim="nome" required autocomplete="name">
-                </label>
-
                 <label>
                     Email
                     <input type="email" v-model.trim="email" required autocomplete="username">

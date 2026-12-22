@@ -20,7 +20,7 @@ class UtenteRepository {
     }
 
     public function getByEmail($email) {
-        $stmt = $this->db->prepare('SELECT idutente, email, ruolo FROM utente WHERE email = ?');
+        $stmt = $this->db->prepare('SELECT idutente, email, password, ruolo FROM utente WHERE email = ?');
         $stmt->bind_param('s', $email);
         $stmt->execute();
         return $stmt->get_result()->fetch_assoc();

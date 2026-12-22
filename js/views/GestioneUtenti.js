@@ -56,6 +56,11 @@ export const GestioneUtenti = {
             const id = this.idUtente(u);
             return this.modifiche[id] ?? u.ruolo;
         },
+        utenteCorrente(u) {
+            const id = this.idUtente(u);
+            const idCorrente = this.auth.utente ? (this.auth.utente.idutente ?? this.auth.utente.id) : null;
+            return idCorrente !== null && Number(id) === Number(idCorrente);
+        },
         segnaRuolo(u, nuovoRuolo) {
             const id = this.idUtente(u);
             this.messaggio = '';
@@ -178,7 +183,7 @@ export const GestioneUtenti = {
                     <div class="utente-azioni">
                         <select
                             :value="ruoloCorrente(u)"
-                            :disabled="inSalvataggio"
+                            :disabled="inSalvataggio || utenteCorrente(u)"
                             @change="segnaRuolo(u, $event.target.value)"
                         >
                             <option v-for="r in ruoli" :key="r.value" :value="r.value">
@@ -191,7 +196,7 @@ export const GestioneUtenti = {
                             class="btn-cestino"
                             title="Elimina utente"
                             aria-label="Elimina utente"
-                            :disabled="inSalvataggio"
+                            :disabled="inSalvataggio || utenteCorrente(u)"
                             @click="eliminaUtente(u)"
                         >
                             &#128465;
