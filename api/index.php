@@ -117,10 +117,10 @@ try {
         if ($id === null) {
             if ($method === 'GET') {
                 $controller->index();
-            } elseif ($method === 'POST') {
-                $controller->store();
+            } elseif ($method === 'PUT') {
+                $controller->sync();
             } else {
-                header('Allow: GET, POST');
+                header('Allow: GET, PUT');
                 ResponseHelper::error('Metodo non consentito', 405);
             }
         } else {

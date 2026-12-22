@@ -89,7 +89,7 @@ class AulaController {
             return;
 
         if (!$this->repository->delete($id)) {
-            ResponseHelper::error("Aula non trovato", 404);
+            ResponseHelper::error("Aula non trovata", 404);
             return;
         }
         ResponseHelper::json(['messaggio' => 'Aula eliminata correttamente']);
