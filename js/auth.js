@@ -1,18 +1,46 @@
 import { richiestaAPI, jsonOptions } from './data.js';
 
-export const auth = Vue.reactive({ utente: null });
+// Stato reattivo condiviso tra app.js, router.js e le viste
+export const auth = Vue.reactive({
+    utente: null
+});
 
+function estraiUtente(dati) {
+    if (!dati || typeof dati !== 'object') return null;
+    const candidato = 'utente' in dati ? dati.utente : dati;
+    if (!candidato || typeof candidato !== 'object') return null;
+    const id = candidato.idutente ?? candidato.id ?? null;
+    return id ? candidato : null;
+}
+
+// Ripristina la sessione PHP all'avvio
 export async function ripristinaSessione() {
-    auth.utente = await richiestaAPI('sessione');
+    try {
+        const dati = await richiestaAPI('sessione');
+        auth.utente = estraiUtente(dati);
+    } catch (e) {
+        auth.utente = null;
+        throw e;
+    }
 }
 
-export async function login(username, password) {
-    /* TODO */
-    auth.utente = await richiestaAPI('login', jsonOptions('POST', {username, password}));
+// Login con credenziali
+export async function login(credenziali) {
+    const dati = await richiestaAPI('login', jsonOptions('POST', credenziali));
+    auth.utente = estraiUtente(dati);
+    return auth.utente;
 }
 
+// Registrazione di un nuovo account (default ruolo studente)
+export async function registra(datiAccount) {
+    return richiestaAPI('registrazione', jsonOptions('POST', datiAccount));
+}
+
+// Logout lato server e pulizia stato locale
 export async function logout() {
-    /* TODO */
-    await richiestaAPI('logout', {method: 'POST'});
-    auth.utente = null;
+    try {
+        await richiestaAPI('logout', { method: 'POST' });
+    } finally {
+        auth.utente = null;
+    }
 }

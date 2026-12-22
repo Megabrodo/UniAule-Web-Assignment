@@ -7,14 +7,14 @@ session_start();
 require_once __DIR__ . '/../helpers/ResponseHelper.php';
 require_once __DIR__ . '/../repositories/PianoRepository.php';
 require_once __DIR__ . '/../repositories/UtenteRepository.php';
-require_once __DIR__ . '/../controllers/AulaRepository.php';
+require_once __DIR__ . '/../repositories/AulaRepository.php';
 require_once __DIR__ . '/../repositories/FasciaRepository.php';
-require_once __DIR__ . '/../controllers/PrenotazioneRepository.php';
+require_once __DIR__ . '/../repositories/PrenotazioneRepository.php';
 
-require_once __DIR__ . '/../repositories/PianoController.php';
-require_once __DIR__ . '/../repositories/UtenteController.php';
+require_once __DIR__ . '/../controllers/PianoController.php';
+require_once __DIR__ . '/../controllers/UtenteController.php';
 require_once __DIR__ . '/../controllers/AulaController.php';
-require_once __DIR__ . '/../repositories/FasciaController.php';
+require_once __DIR__ . '/../controllers/FasciaController.php';
 require_once __DIR__ . '/../controllers/PrenotazioneController.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 
@@ -105,7 +105,7 @@ try {
     }
 
     if ($resource === 'prenotazioni' || preg_match('#^prenotazioni/([^/]+)$#', $resource, $matches)) {
-        $controller = new PrenotazioneController(new PrenotazioneRepository($db));
+        $controller = new PrenotazioneController(new PrenotazioneRepository($db), new AulaRepository($db));
         $id = null;
         if ($resource !== 'prenotazioni') {
             if (!ctype_digit($matches[1]) || (int)$matches[1] < 1) {

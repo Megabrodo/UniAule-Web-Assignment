@@ -1,11 +1,11 @@
 <?php
-class AulaController {
+class PrenotazioneController {
     private $repository;
     private $aulaRepository;
 
     public function __construct(PrenotazioneRepository $repository, AulaRepository $aulaRepository) {
         $this->repository = $repository;
-        $this->$aulaRepository = $aulaRepository;
+        $this->aulaRepository = $aulaRepository;
     }
 
     private function authorized() {

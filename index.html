@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog di Tecnologie Web</title>
+    <title>UniAule</title>
     <link rel="stylesheet" href="./css/style.css" />
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
@@ -11,22 +11,57 @@
 </head>
 <body>
 <div id="app">
-    <header><h1>Blog di Tecnologie Web</h1></header>
+    <header class="topbar">
+        <h1><router-link to="/">UniAule</router-link></h1>
+        <button
+            type="button"
+            class="btn-hamburger"
+            aria-label="Apri menu"
+            @click="apriMenu = !apriMenu"
+        >
+            &#9776;
+        </button>
+    </header>
+
+    <tendina-menu
+        :aperta="apriMenu"
+        :utente="auth.utente"
+        @chiudi="apriMenu = false"
+        @apri-login="apriTendinaLogin"
+        @logout="esci"
+    ></tendina-menu>
+
+    <tendina-login
+        :aperta="apriLogin"
+        @chiudi="apriLogin = false"
+        @accesso-riuscito="onAccessoRiuscito"
+    ></tendina-login>
+
     <nav aria-label="Navigazione principale">
         <ul>
             <li><router-link to="/">Home</router-link></li>
-            <li><router-link to="/archivio">Archivio</router-link></li>
-            <li><router-link to="/contatti">Contatti</router-link></li>
-            <li v-if="!auth.utente"><router-link to="/login">Login</router-link></li>
-            <li v-if="auth.utente"><router-link to="/gestione">I miei articoli</router-link></li>
-            <li v-if="auth.utente"><a href="#/" @click.prevent="esci">Logout ({{ auth.utente.nome }})</a></li>
+            <li><router-link to="/cerca">Cerca</router-link></li>
+            <li><router-link to="/piano/1">Piano Terra</router-link></li>
+            <li><router-link to="/piano/2">Piano Primo</router-link></li>
+            <li><router-link to="/piano/3">Piano Secondo</router-link></li>
+            <li v-if="!auth.utente">
+                <a href="#" @click.prevent="apriTendinaLogin">Login</a>
+            </li>
+            <li v-if="auth.utente && auth.utente.ruolo === 'amministrazione'">
+                <router-link to="/gestione-utenti">Gestione Utenti</router-link>
+            </li>
+            <li v-if="auth.utente">
+                <a href="#" @click.prevent="esci">Logout ({{ auth.utente.nome || auth.utente.email }})</a>
+            </li>
         </ul>
     </nav>
-    <p v-if="errore" class="errore">{{ errore }}</p>
+
+    <p v-if="errore" class="errore" role="alert">{{ errore }}</p>
+
     <div class="layout">
         <main><router-view></router-view></main>
-        <sidebar></sidebar>
     </div>
+
     <footer><p>Tecnologie Web - A.A. 2026/2027</p></footer>
 </div>
 </body>
