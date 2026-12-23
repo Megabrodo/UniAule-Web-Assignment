@@ -9,52 +9,72 @@
     <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
     <script type="module" src="./js/app.js"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+<body class="bg-[#faf7f2] text-stone-800 min-h-screen flex flex-col">
 <div id="app" class="flex-1 flex flex-col">
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
-            <router-link to="/" class="text-xl font-bold tracking-tight text-blue-700 shrink-0">
+            <router-link to="/" class="text-xl font-bold tracking-tight text-[#7a1c24] shrink-0">
                 UniAule
             </router-link>
 
-            <form class="hidden md:flex flex-1 max-w-md mx-4"
+            <form class="flex flex-1 max-w-md mx-2 sm:mx-4"
                 @submit.prevent="$router.push({ path: '/cerca', query: { q: $event.target.q.value } })"
             >
                 <input
                     type="search"
                     name="q"
                     placeholder="Cerca aula"
-                    class="w-full rounded-lg border border-gray-300 bg-gray-50 px-3.5 py-1.5 text-sm focus:border-blue-500 focus:bog-white focus:outline-none"    
+                    class="w-full rounded-lg border border-stone-300 bg-[#faf7f2] px-3.5 py-1.5 text-sm focus:border-[#7a1c24] focus:bg-white focus:outline-none"
                 >
             </form>
 
-            <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-600">
-                <router-link to="/" active-class="text-blue-700 font-semibold" class="hover:text-blue-700 transition">Home</router-link></li>
-                <router-link to="/cerca" active-class="text-blue-700 font-semibold" class="hover:text-blue-700 transition">Cerca</router-link></li>
-                <router-link to="/piano/1" active-class="text-blue-700 font-semibold" class="hover:text-blue-700 transition">Piano Terra</router-link></li>
-                <router-link to="/piano/2" active-class="text-blue-700 font-semibold" class="hover:text-blue-700 transition">Piano Primo</router-link></li>
-                <router-link to="/piano/3" active-class="text-blue-700 font-semibold" class="hover:text-blue-700 transition">Piano Secondo</router-link></li>
-                <router-link 
+            <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-2 lg:gap-2.5 text-sm font-medium text-stone-700">
+                <router-link
+                    to="/"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
+                >Home</router-link>
+                <router-link
+                    to="/cerca"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
+                >Cerca</router-link>
+                <router-link
+                    to="/piano/1"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
+                >Piano Terra</router-link>
+                <router-link
+                    to="/piano/2"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
+                >Piano Primo</router-link>
+                <router-link
+                    to="/piano/3"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
+                >Piano Secondo</router-link>
+                <router-link
                     v-if="auth.utente && auth.utente.ruolo === 'amministrazione'"
                     to="/gestione-utenti"
-                    active-class="text-blue-700 font-semibold"
-                    class="hover:text-blue-700 transition"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
                 >
                     Gestione Utenti
                 </router-link>
-                <router-link 
+                <router-link
                     v-if="auth.utente && auth.utente.ruolo === 'amministrazione'"
                     to="/gestione-aule"
-                    active-class="text-blue-700 font-semibold"
-                    class="hover:text-blue-700 transition"
+                    active-class="!bg-[#7a1c24] !border-[#7a1c24] !text-white font-semibold"
+                    class="px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-[#7a1c24] hover:border-[#7a1c24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition whitespace-nowrap"
                 >
                     Gestione Aule
                 </router-link>
                 <button
                     v-if="!auth.utente"
                     type="button"
-                    class="ml-2 rounded-lg bg-blue-600 px-3.5 py-1.5 text-white hover:bg-blue-700 transition"
+                    class="ml-1 rounded-lg px-3.5 py-1.5 bg-[#7a1c24] hover:bg-[#5e141b] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition cursor-pointer whitespace-nowrap"
                     @click="apriTendinaLogin"
                 >
                     Login
@@ -62,21 +82,49 @@
                 <button
                     v-else
                     type="button"
-                    class="ml-2 rounded-lg bg-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-100 transition"
+                    class="ml-1 rounded-lg px-3.5 py-1.5 border border-stone-300 bg-stone-200 text-stone-800 hover:bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7a1c24] transition cursor-pointer whitespace-nowrap"
                     @click="esci"
                 >
                     Logout
                 </button>
             </nav>
 
-            <button
-                type="button"
-                class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-                aria-label="Apri menu"
-                @click="apriMenu = !apriMenu"
-            >
-                &#9776;
-            </button>
+            <div class="flex items-center gap-2 md:hidden">
+                <!-- 1. Icona persona (attiva solo se non loggato) -->
+                <button
+                    type="button"
+                    :disabled="Boolean(auth.utente)"
+                    :aria-disabled="Boolean(auth.utente)"
+                    :aria-label="auth.utente ? 'Utente già connesso' : 'Accedi'"
+                    :title="auth.utente ? 'Utente già connesso' : 'Accedi'"
+                    :class="auth.utente
+                        ? 'opacity-45 cursor-not-allowed border-stone-200 bg-stone-100 text-stone-400'
+                        : 'border-stone-200 bg-white text-stone-700 hover:border-[#7a1c24] hover:text-[#7a1c24] cursor-pointer'"
+                    class="relative flex h-10 w-10 items-center justify-center rounded-lg border transition"
+                    @click="!auth.utente && apriTendinaLogin()"
+                >
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6.75a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
+                    </svg>
+                    <span
+                        v-if="auth.utente"
+                        class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-emerald-600 ring-2 ring-white"
+                        aria-hidden="true"
+                    ></span>
+                </button>
+
+                <!-- 2. Icona menu (hamburger) -->
+                <button
+                    type="button"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-700 hover:border-[#7a1c24] hover:text-[#7a1c24] transition cursor-pointer"
+                    aria-label="Apri menu"
+                    @click="apriMenu = !apriMenu"
+                >
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -95,14 +143,14 @@
     ></tendina-login>
 
     <div v-if="errore" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4">
-        <p class="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700" role="alert">{{ errore }}</p>
+        <p class="rounded-lg bg-rose-50 border border-rose-200 p-3 text-sm text-rose-800" role="alert">{{ errore }}</p>
     </div>
 
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1">
         <router-view></router-view>
     </main>
 
-    <footer class="bg-white border-t border-gray-200 py-4 text-center text-xs text-gray-500">
+    <footer class="bg-white border-t border-stone-200 py-4 text-center text-xs text-stone-500">
         <p>Tecnologie Web - A.A. 2026/2027</p>
     </footer>
 </div>
