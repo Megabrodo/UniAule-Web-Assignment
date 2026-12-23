@@ -149,6 +149,7 @@ export const GestioneUtenti = {
     },
     template: `
         <section class="gestione-utenti">
+            <h2>Gestione Utenti</h2>
             <div class="utenti-toolbar">
                 <input
                     type="search"

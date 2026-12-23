@@ -73,6 +73,13 @@ export const TendinaMenu = {
                 >
                     Gestione Utenti
                 </a>
+                <a
+                    v-if="isAdmin"
+                    href="#/gestione-aule"
+                    @click.prevent="vaiA('/gestione-aule')"
+                >
+                    Gestione Aule
+                </a>
             </nav>
         </div>
     `

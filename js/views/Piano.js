@@ -85,6 +85,11 @@ export const Piano = {
                 oraAttuale < p.ora_fine
             );
             return occupataOra ? 'occupata' : 'disponibile';
+        },
+        cercaMappa(piano) {
+            if (!piano || !piano.mappa)
+                return '';
+            return piano.mappa.startsWith('./') || piano.mappa.startsWith('/') ? piano.mappa : './' + piano.mappa;
         }
     },
     template: `
@@ -96,6 +101,10 @@ export const Piano = {
         </section>
         <section v-else class="vista-piano">
             <h2>{{ piano.nome }}</h2>
+
+            <figure v-if="piano.mappa" class="mappa-piano">
+                <img :src="cercaMappa(piano)" :alt="'Mappa ' + piano.nome">
+            </figure>
 
             <div class="layout-piano">
                 <filtri-aule

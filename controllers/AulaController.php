@@ -65,7 +65,7 @@ class AulaController {
             return;
         }
 
-        $data = json_decode(file_get_contents('php:://input'), true);
+        $data = json_decode(file_get_contents('php://input'), true);
         $nome = isset($data['nome']) ? trim($data['nome']) : $aulaEsistente['nome'];
         $idpiano = isset($data['idpiano']) ? (int)$data['idpiano'] : (int)$aulaEsistente['idpiano'];
         $capienza = isset($data['capienza']) ? (int)$data['capienza'] : (int)$aulaEsistente['capienza'];
