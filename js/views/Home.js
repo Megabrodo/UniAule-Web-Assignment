@@ -40,7 +40,7 @@ export const Home = {
             }
         } catch (e) {
             console.error(e);
-            this.errore = "Impossibile caricare i dati. Riprova più tardi.";
+            this.errore = "Impossibile caricare i dati, riprova più tardi";
         } finally {
             this.caricamento = false;
         }
@@ -75,7 +75,7 @@ export const Home = {
             if (!aula) return 'non disponibile';
             if (aula.stato === 'manutenzione') return 'manutenzione';
 
-            const oraAttuale = new Date().toTimeString().slice(0, 5);
+            const oraAttuale = new Date().toTimeString().slice(0, 8);
             const occupataOra = this.prenotazioniOggi.some(p =>
                 Number(p.idaula) === Number(aula.idaula) &&
                 oraAttuale >= p.ora_inizio &&

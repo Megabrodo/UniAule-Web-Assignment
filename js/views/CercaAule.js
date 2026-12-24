@@ -12,7 +12,7 @@ export const CercaAule = {
             inSelezione: {},
             // Filtri: data, testo, capienza minima e ore consecutive
             dataScelta: new Date().toLocaleDateString('en-CA'),
-            filtroTesto: '',
+            filtroTesto: this.$route.query.q || '',
             capienzaMinima: 0,
             oreConsecutive: 1,
             // Fasce orarie della griglia (10 intervalli di 1 ora)
@@ -28,6 +28,9 @@ export const CercaAule = {
         },
         'auth.utente'() {
             this.calcolaProprieSelezioni();
+        },
+        '$route.query.q'(query) {
+            this.filtroTesto = query || '';
         }
     },
     computed: {
@@ -70,7 +73,7 @@ export const CercaAule = {
                 this.calcolaProprieSelezioni();
             } catch (e) {
                 console.error(e);
-                this.errore = 'Impossibile caricare le aule, prenotazioni o fasce.';
+                this.errore = 'Impossibile caricare le aule, prenotazioni o fasce';
             } finally {
                 this.caricamento = false;
             }
@@ -83,7 +86,7 @@ export const CercaAule = {
                 this.calcolaProprieSelezioni();
             } catch (e) {
                 console.error(e);
-                this.errore = 'Impossibile aggiornare le prenotazioni per questa data.';
+                this.errore = 'Impossibile aggiornare le prenotazioni per questa data';
             }
         },
         // Invia PUT /api/prenotazioni per sincronizzare le fasce dell'aula
@@ -103,7 +106,7 @@ export const CercaAule = {
                     fasce: this.selezionate[idAula] || []
                 }));
                 await this.caricaPrenotazioniGiorno();
-                this.messaggio = 'Prenotazioni aggiornate.';
+                this.messaggio = 'Prenotazioni aggiornate';
             } catch (e) {
                 console.error(e);
                 this.errore = e.message || 'Errore nel salvataggio';
@@ -116,7 +119,7 @@ export const CercaAule = {
         async eliminaPrenotazioneAdmin(prenotazione) {
             if (!this.amministratore || !prenotazione)
                 return;
-            if (!window.confirm('Eliminare la seguente prenotazione ?'))
+            if (!window.confirm('Eliminare la seguente prenotazione?'))
                 return;
 
             this.errore = null;
@@ -211,6 +214,8 @@ export const CercaAule = {
             this.filtroTesto = '';
             this.capienzaMinima = 0;
             this.oreConsecutive = 1;
+            if (this.$route.query.q)
+                this.$router.replace({ path: '/cerca' });
         }
     },
     template: `

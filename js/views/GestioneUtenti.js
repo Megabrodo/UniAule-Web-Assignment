@@ -15,8 +15,8 @@ export const GestioneUtenti = {
             ruoli: RUOLI_DISPONIBILI,
             filtroEmail: '',
             paginaCorrente: 1,
-            perPagina: 10,
-            modifiche: {}, // { [id]: ruoloSelezionato }
+            perPagina: 8,
+            modifiche: {},
             inSalvataggio: false,
             caricamento: true,
             errore: null,
@@ -80,7 +80,7 @@ export const GestioneUtenti = {
                 this.modifiche = {};
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Impossibile caricare gli utenti.';
+                this.errore = e.message || 'Impossibile caricare gli utenti';
             } finally {
                 this.caricamento = false;
             }
@@ -106,10 +106,10 @@ export const GestioneUtenti = {
                     }
                 }
                 this.modifiche = {};
-                this.messaggio = 'Ruoli salvati.';
+                this.messaggio = 'Ruoli salvati';
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Errore durante il salvataggio dei ruoli.';
+                this.errore = e.message || 'Errore durante il salvataggio dei ruoli';
                 await this.caricaUtenti();
             } finally {
                 this.inSalvataggio = false;
@@ -119,7 +119,7 @@ export const GestioneUtenti = {
             const id = this.idUtente(u);
             const idCorrente = this.auth.utente ? (this.auth.utente.idutente ?? this.auth.utente.id) : null;
             if (idCorrente !== null && Number(id) === Number(idCorrente)) {
-                this.errore = 'Non puoi eliminare il tuo stesso account.';
+                this.errore = 'Non puoi eliminare il tuo stesso account';
                 return;
             }
             if (!window.confirm(`Eliminare l'account ${u.email}?`)) return;
@@ -138,29 +138,29 @@ export const GestioneUtenti = {
                 if (this.paginaCorrente > this.totalePagine) {
                     this.paginaCorrente = this.totalePagine;
                 }
-                this.messaggio = 'Utente eliminato.';
+                this.messaggio = 'Utente eliminato';
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Errore durante l’eliminazione.';
+                this.errore = e.message || 'Errore durante l’eliminazione';
             } finally {
                 this.inSalvataggio = false;
             }
         }
     },
     template: `
-        <section class="gestione-utenti">
-            <h2>Gestione Utenti</h2>
-            <div class="utenti-toolbar">
+        <section class="space-y-5">
+            <h2 class="text-lg sm:text-xl font-semibold text-stone-900">Gestione Utenti</h2>
+            <div class="flex flex-wrap items-center gap-3">
                 <input
                     type="search"
-                    class="search-email"
+                    class="flex-1 min-w-[220px] max-w-md rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#7a1c24] focus:outline-none"
                     v-model="filtroEmail"
-                    placeholder="search by email"
+                    placeholder="Cerca per email"
                     aria-label="Cerca per email"
                 >
                 <button
                     type="button"
-                    class="btn-salva"
+                    class="rounded-lg bg-[#7a1c24] px-5 py-2 text-sm font-semibold text-white hover:bg-[#62151c] disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer"
                     :disabled="!haModifiche || inSalvataggio"
                     @click="salvaModifiche"
                 >
@@ -168,67 +168,82 @@ export const GestioneUtenti = {
                 </button>
             </div>
 
-            <p v-if="messaggio" class="stato">{{ messaggio }}</p>
-            <p v-if="caricamento" class="stato">Caricamento utenti...</p>
-            <p v-else-if="errore" class="errore-caricamento">{{ errore }}</p>
-            <p v-else-if="!utentiPaginati.length" class="stato">Nessun utente trovato.</p>
+            <p v-if="messaggio" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-900">{{ messaggio }}</p>
+            <p v-if="caricamento" class="bg-white border border-stone-200 rounded-xl p-6 text-center text-sm text-stone-600">Caricamento utenti</p>
+            <p v-else-if="errore" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{{ errore }}</p>
 
-            <div v-else class="utenti-lista-box">
-                <div
-                    v-for="u in utentiPaginati"
-                    :key="idUtente(u)"
-                    class="utente-riga"
-                >
-                    <span class="utente-email">{{ u.email }}</span>
+            <div v-else class="bg-white border border-stone-200 rounded-xl min-h-[420px] max-h-[540px] overflow-y-auto flex flex-col">
+                <p v-if="!utentiPaginati.length" class="p-8 text-center text-sm text-stone-500 my-auto">Nessun utente trovato.</p>
+                <ul v-else class="divide-y divide-stone-200">
+                    <li
+                        v-for="u in utentiPaginati"
+                        :key="idUtente(u)"
+                        :class="modifiche[idUtente(u)] ? 'bg-amber-50/40' : 'hover:bg-[#faf7f2]/70'"
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 transition"
+                    >
+                        <div class="min-w-0 flex items-center gap-2">
+                            <span class="truncate text-sm font-medium text-stone-800">{{ u.email }}</span>
+                            <span v-if="utenteCorrente(u)" class="shrink-0 rounded bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-medium text-stone-600">
+                                Tu
+                            </span>
+                        </div>
 
-                    <div class="utente-azioni">
-                        <select
-                            :value="ruoloCorrente(u)"
-                            :disabled="inSalvataggio || utenteCorrente(u)"
-                            @change="segnaRuolo(u, $event.target.value)"
-                        >
-                            <option v-for="r in ruoli" :key="r.value" :value="r.value">
-                                {{ r.label }}
-                            </option>
-                        </select>
+                        <div class="flex items-center justify-end gap-3 shrink-0">
+                            <select
+                                :value="ruoloCorrente(u)"
+                                :disabled="inSalvataggio || utenteCorrente(u)"
+                                aria-label="Ruolo utente"
+                                @change="segnaRuolo(u, $event.target.value)"
+                                class="w-44 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm text-stone-800 focus:border-[#7a1c24] focus:outline-none disabled:bg-stone-100 disabled:text-stone-400 disabled:cursor-not-allowed cursor-pointer"
+                            >
+                                <option v-for="r in ruoli" :key="r.value" :value="r.value">
+                                    {{ r.label }}
+                                </option>
+                            </select>
 
-                        <button
-                            type="button"
-                            class="btn-cestino"
-                            title="Elimina utente"
-                            aria-label="Elimina utente"
-                            :disabled="inSalvataggio || utenteCorrente(u)"
-                            @click="eliminaUtente(u)"
-                        >
-                            &#128465;
-                        </button>
-                    </div>
-                </div>
+                            <button
+                                type="button"
+                                title="Elimina utente"
+                                aria-label="Elimina utente"
+                                :disabled="inSalvataggio || utenteCorrente(u)"
+                                @click="eliminaUtente(u)"
+                                class="flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-stone-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-45 disabled:pointer-events-none transition cursor-pointer"
+                            >
+                                &#128465;
+                            </button>
+                        </div>
+                    </li>
+                </ul>
             </div>
 
-            <nav v-if="!caricamento && utentiFiltrati.length" class="paginazione" aria-label="Paginazione utenti">
+            <nav v-if="!caricamento && utentiFiltrati.length" class="flex flex-wrap items-center justify-center gap-2 pt-1" aria-label="Paginazione utenti">
                 <button
                     type="button"
                     :disabled="paginaCorrente <= 1"
                     @click="paginaCorrente--"
+                    class="rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 hover:border-[#7a1c24] hover:text-[#7a1c24] disabled:opacity-45 disabled:pointer-events-none transition cursor-pointer"
                 >
                     &lt; Precedente
                 </button>
 
-                <button
-                    v-for="p in totalePagine"
-                    :key="p"
-                    type="button"
-                    :class="{ attiva: p === paginaCorrente }"
-                    @click="paginaCorrente = p"
-                >
-                    {{ p }}
-                </button>
+                <div class="inline-flex rounded-lg border border-stone-300 bg-white overflow-hidden divide-x divide-stone-300">
+                    <button
+                        v-for="p in totalePagine"
+                        :key="p"
+                        type="button"
+                        :class="p === paginaCorrente ? 'bg-[#7a1c24] text-white font-semibold' : 'text-stone-700 hover:bg-[#faf7f2]'"
+                        class="px-3 py-1.5 text-xs transition cursor-pointer"
+                        @click="paginaCorrente = p"
+                    >
+                        {{ p }}
+                    </button>
+                </div>
 
                 <button
                     type="button"
                     :disabled="paginaCorrente >= totalePagine"
                     @click="paginaCorrente++"
+                    class="rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 hover:border-[#7a1c24] hover:text-[#7a1c24] disabled:opacity-45 disabled:pointer-events-none transition cursor-pointer"
                 >
                     Successivo &gt;
                 </button>

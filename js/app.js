@@ -19,16 +19,23 @@ const app = Vue.createApp({
             auth,
             errore: '',
             apriLogin: false,
-            apriMenu: false
+            apriMenu: false,
+            ricerca: ''
         };
     },
     watch: {
         '$route.fullPath'() {
             this.apriMenu = false;
             this.apriLogin = false;
+            this.ricerca = '';
         }
     },
     methods: {
+        cercaTopBar() {
+            const q = this.ricerca.trim();
+            this.ricerca = '';
+            this.$router.push(q ? { path: '/cerca', query: { q } } : { path: '/cerca' });
+        },
         apriTendinaLogin() {
             this.errore = '';
             this.apriMenu = false;

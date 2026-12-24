@@ -112,7 +112,7 @@ export const GestioneAule = {
                 this.modifiche = {};
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Impossibile caricare aule e piani.';
+                this.errore = e.message || 'Impossibile caricare aule e piani';
             } finally {
                 this.caricamento = false;
             }
@@ -125,7 +125,7 @@ export const GestioneAule = {
             const capienza = Number(this.nuovaAula.capienza);
             const stato = this.nuovaAula.stato;
             if (!nome || idpiano < 1 || capienza < 0) {
-                this.errore = 'Inserisci un nome, un piano e una capienza validi.';
+                this.errore = 'Inserisci un nome, un piano e una capienza validi';
                 return;
             }
 
@@ -170,10 +170,10 @@ export const GestioneAule = {
                     }
                 }
                 this.modifiche = {};
-                this.messaggio = 'Modifiche alle aule salvate.';
+                this.messaggio = 'Modifiche alle aule salvate';
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Errore durante il salvataggio delle modifiche.';
+                this.errore = e.message || 'Errore durante il salvataggio delle modifiche';
                 await this.caricaDati();
             } finally {
                 this.inSalvataggio = false;
@@ -181,7 +181,7 @@ export const GestioneAule = {
         },
         async eliminaAula(aula) {
             const id = Number(aula.idaula);
-            if (!window.confirm('Eliminare la seguente aula? Eliminerai anche le relative prenotazioni.')) return;
+            if (!window.confirm('Eliminare la seguente aula? Eliminerai anche le relative prenotazioni')) return;
 
             this.inSalvataggio = true;
             this.errore = null;
@@ -197,10 +197,10 @@ export const GestioneAule = {
                 if (this.paginaCorrente > this.totalePagine) {
                     this.paginaCorrente = this.totalePagine;
                 }
-                this.messaggio = 'Aula eliminata.';
+                this.messaggio = 'Aula eliminata';
             } catch (e) {
                 console.error(e);
-                this.errore = e.message || 'Errore durante la eliminazione.';
+                this.errore = e.message || 'Errore durante la eliminazione';
             } finally {
                 this.inSalvataggio = false;
             }

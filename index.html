@@ -18,11 +18,10 @@
                 UniAule
             </router-link>
 
-            <form class="flex flex-1 max-w-md mx-2 sm:mx-4"
-                @submit.prevent="$router.push({ path: '/cerca', query: { q: $event.target.q.value } })"
-            >
+            <form class="flex flex-1 max-w-md mx-2 sm:mx-4" @submit.prevent="cercaTopBar">
                 <input
                     type="search"
+                    v-model="ricerca"
                     name="q"
                     placeholder="Cerca aula"
                     class="w-full rounded-lg border border-stone-300 bg-[#faf7f2] px-3.5 py-1.5 text-sm focus:border-[#7a1c24] focus:bg-white focus:outline-none"
