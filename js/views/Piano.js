@@ -76,8 +76,8 @@ export const Piano = {
             }
         },
         statoAula(aula) {
-            if (!aula) return 'non disponibile';
-            if (aula.stato === 'manutenzione') return 'manutenzione';
+            if (aula.stato === 'manutenzione')
+                return 'manutenzione';
 
             const oraAttuale = new Date().toTimeString().slice(0, 8);
             const occupataOra = this.prenotazioniOggi.some(p => 
